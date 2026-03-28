@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>DOM: Página Interativa com JavaScript</title>
+</head>
+<body>
+
+  <h1>DOM: Página Interativa com JavaScript</h1>
+
+  <button id="btnIncrementar">Incrementar</button>
+  <button id="btnDecrementar">Decrementar</button>
+  <p id="contador">0</p>
+
+  <br>
+
+  <input type="text" id="campoTexto" placeholder="Digite algo..." />
+  <p id="contadorCaracteres">0 caracteres</p>
+  <div id="areaParagrafos"></div>
+
+  <br>
+
+  <label>Escolha o tipo de lista:</label>
+  <select id="tipoLista">
+    <option value="ul">Lista Não Ordenada</option>
+    <option value="ol">Lista Ordenada</option>
+  </select>
+  <button id="btnAdicionarLista">Adicionar Lista</button>
+
+  <div id="areaListas"></div>
+
+  <br>
+
+  <button id="btnResetar">Resetar Tudo</button>
+
+  <script>
+    var btnIncrementar    = document.getElementById("btnIncrementar");
+    var btnDecrementar    = document.getElementById("btnDecrementar");
+    var exibeContador     = document.getElementById("contador");
+
+    var campoTexto        = document.getElementById("campoTexto");
+    var exibeCaracteres   = document.getElementById("contadorCaracteres");
+    var areaParagrafos    = document.getElementById("areaParagrafos");
+
+    var tipoLista         = document.getElementById("tipoLista");
+    var btnAdicionarLista = document.getElementById("btnAdicionarLista");
+    var areaListas        = document.getElementById("areaListas");
+
+    var btnResetar        = document.getElementById("btnResetar");
+
+    var contador = 0;
+
+    btnIncrementar.addEventListener("click", function() {
+      contador = contador + 1;
+      exibeContador.textContent = contador;
+    });
+
+    btnDecrementar.addEventListener("click", function() {
+      if (contador === 0) {
+        alert("O contador já está em zero!");
+      } else {
+        contador = contador - 1;
+        exibeContador.textContent = contador;
+      }
+    });
+
+    campoTexto.addEventListener("input", function() {
+      var texto = campoTexto.value;
+      var semEspacos = texto.split(" ").join("");
+      exibeCaracteres.textContent = semEspacos.length + " caracteres";
+    });
+
+    campoTexto.addEventListener("keydown", function(evento) {
+      if (evento.key === "Enter") {
+        var texto = campoTexto.value;
+        if (texto !== "") {
+          var paragrafo = document.createElement("p");
+          paragrafo.textContent = texto;
+          areaParagrafos.appendChild(paragrafo);
+          campoTexto.value = "";
+          exibeCaracteres.textContent = "0 caracteres";
+        }
+      }
+    });
+
+    btnAdicionarLista.addEventListener("click", function() {
+      var tipo = tipoLista.value;
+      var lista = document.createElement(tipo);
+
+      var item1 = document.createElement("li");
+      item1.textContent = "Item 1";
+      lista.appendChild(item1);
+
+      var item2 = document.createElement("li");
+      item2.textContent = "Item 2";
+      lista.appendChild(item2);
+
+      var item3 = document.createElement("li");
+      item3.textContent = "Item 3";
+      lista.appendChild(item3);
+
+      areaListas.appendChild(lista);
+    });
+
+    btnResetar.addEventListener("click", function() {
+      contador = 0;
+      exibeContador.textContent = "0";
+      campoTexto.value = "";
+      exibeCaracteres.textContent = "0 caracteres";
+      areaParagrafos.innerHTML = "";
+      areaListas.innerHTML = "";
+    });
+  </script>
+
+</body>
+</html>
